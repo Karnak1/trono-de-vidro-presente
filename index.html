@@ -2,24 +2,185 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#11130f">
-    <meta name="description" content="Um presente de aniversário mágico, de estação em estação.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#090d17">
+    <meta name="description" content="Um presente encantado, guardado entre as quatro estações.">
     <title>De estação em estação — um presente para você</title>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
   </head>
   <body>
+    <svg class="svg-definitions" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="gold-rose" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#fff0d4"/><stop offset=".18" stop-color="#c88a79"/><stop offset=".36" stop-color="#f8d9c0"/><stop offset=".53" stop-color="#8f514d"/><stop offset=".72" stop-color="#e6b39a"/><stop offset=".88" stop-color="#fff0cf"/><stop offset="1" stop-color="#88504b"/>
+        </linearGradient>
+        <linearGradient id="gold-sun" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#fff4c4"/><stop offset=".19" stop-color="#b97820"/><stop offset=".37" stop-color="#ffe89a"/><stop offset=".57" stop-color="#9d5a19"/><stop offset=".77" stop-color="#f8ca55"/><stop offset=".92" stop-color="#fff3c1"/><stop offset="1" stop-color="#8a511c"/>
+        </linearGradient>
+        <linearGradient id="gold-antique" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#edcf8b"/><stop offset=".2" stop-color="#8c5c32"/><stop offset=".4" stop-color="#dec18b"/><stop offset=".57" stop-color="#6f432c"/><stop offset=".78" stop-color="#ca9755"/><stop offset=".94" stop-color="#f0d7a3"/><stop offset="1" stop-color="#68422e"/>
+        </linearGradient>
+        <linearGradient id="silver-frost" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#fff"/><stop offset=".2" stop-color="#91a9b5"/><stop offset=".4" stop-color="#fff"/><stop offset=".6" stop-color="#728b9b"/><stop offset=".8" stop-color="#e7f6fb"/><stop offset=".94" stop-color="#fff"/><stop offset="1" stop-color="#718591"/>
+        </linearGradient>
+        <linearGradient id="stone-rose" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#fff1ee"/><stop offset=".25" stop-color="#ffb5c3"/><stop offset=".48" stop-color="#bb3f69"/><stop offset=".73" stop-color="#77284d"/><stop offset=".9" stop-color="#f7a8ba"/><stop offset="1" stop-color="#562142"/>
+        </linearGradient>
+        <linearGradient id="stone-amber" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#fff8d6"/><stop offset=".24" stop-color="#ffde76"/><stop offset=".48" stop-color="#d47a22"/><stop offset=".74" stop-color="#8d391e"/><stop offset=".9" stop-color="#ffc74d"/><stop offset="1" stop-color="#78311b"/>
+        </linearGradient>
+        <linearGradient id="stone-garnet" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#ffe1c1"/><stop offset=".22" stop-color="#dd8060"/><stop offset=".49" stop-color="#a63038"/><stop offset=".74" stop-color="#641e31"/><stop offset=".9" stop-color="#dc7654"/><stop offset="1" stop-color="#451b2b"/>
+        </linearGradient>
+        <linearGradient id="stone-sapphire" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#f6ffff"/><stop offset=".2" stop-color="#85e5ff"/><stop offset=".48" stop-color="#3166c5"/><stop offset=".72" stop-color="#172b70"/><stop offset=".9" stop-color="#74d7fa"/><stop offset="1" stop-color="#18264f"/>
+        </linearGradient>
+        <radialGradient id="jewel-light">
+          <stop stop-color="#fff7df" stop-opacity=".85"/><stop offset="1" stop-color="#fff7df" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="ring-shadow" x="-.3" y="-.35" width="1.6" height="1.8">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+          <feOffset dy="4" result="offset"/>
+          <feComponentTransfer><feFuncA type="linear" slope=".54"/></feComponentTransfer>
+          <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+
+        <symbol id="ring-spring" viewBox="0 0 300 200">
+          <g filter="url(#ring-shadow)">
+            <path d="M36 116C31 73 79 38 145 34c66-4 122 24 126 68 4 41-42 70-108 74-65 4-123-18-127-60Zm35-3c2 24 34 39 88 36 51-3 82-21 80-44-2-24-38-39-88-36-51 3-82 21-80 44Z" fill="url(#gold-rose)" fill-rule="evenodd" stroke="#f8e1c2" stroke-opacity=".55" stroke-width="1.2"/>
+            <path d="M41 101c16-34 61-53 108-54m-104 74c10 27 47 43 90 45m125-62c-12-29-47-46-88-48m91 68c-10 14-29 24-51 30" fill="none" stroke="#fff0dc" stroke-linecap="round" stroke-opacity=".52" stroke-width="2"/>
+            <path d="M78 83c14-14 32-22 52-25m42-2c20 3 39 11 53 24M72 126c15 13 34 20 55 23m49 0c22-3 42-11 57-23" fill="none" stroke="#763c42" stroke-linecap="round" stroke-opacity=".72" stroke-width="3"/>
+            <path d="M86 78c5 11 12 16 22 17-3-10-10-16-22-17Zm12-7c5 10 13 15 23 14-5-9-13-14-23-14Zm103 1c-5 10-13 15-23 14 5-9 13-14 23-14Zm12 7c-5 11-12 16-22 17 3-10 10-16 22-17Z" fill="#75804b" stroke="#e0c591" stroke-width="1.5"/>
+            <g fill="#f3c9c4" stroke="#fff0d4" stroke-width="1.2">
+              <path d="M73 87c-8-7-15 2-7 8-7 8 2 14 8 7 8 7 14-2 7-8 7-8-2-14-8-7Z"/>
+              <path d="M223 86c-8-7-15 2-7 8-7 8 2 14 8 7 8 7 14-2 7-8 7-8-2-14-8-7Z"/>
+            </g>
+            <g fill="#d2a757"><circle cx="78" cy="94" r="3.2"/><circle cx="228" cy="93" r="3.2"/></g>
+            <path d="m101 76 8-10 8 10-8 8Zm97-1 8-10 8 10-8 8Z" fill="#fff0d4" stroke="#b37c68" stroke-width="1"/>
+            <path d="M150 25 174 46 165 77 135 77 126 46Z" fill="url(#stone-rose)" stroke="#ffe6e7" stroke-width="2"/>
+            <path d="m150 25 1 43-16 9-9-31Zm24 21-23 22 14 9Zm-48 0 25 22-14 9Z" fill="#fff4ec" fill-opacity=".4" stroke="#ffdce1" stroke-opacity=".7" stroke-width="1.2"/>
+            <path d="M126 45h48M135 77l15-9 15 9M138 35l12-10 12 10" fill="none" stroke="#fff0dc" stroke-opacity=".7" stroke-width="1"/>
+            <path d="m128 43-7-3 2 12 7 2m42-11 7-3-2 12-7 2" fill="url(#gold-rose)" stroke="#ffe5c7" stroke-width="2"/>
+            <circle cx="142" cy="39" r="3" fill="#fff8df"/><circle cx="160" cy="39" r="3" fill="#fff8df"/>
+            <circle cx="116" cy="89" r="2" fill="#fff6dc"/><circle cx="189" cy="87" r="2" fill="#fff6dc"/>
+          </g>
+        </symbol>
+
+        <symbol id="ring-summer" viewBox="0 0 300 200">
+          <g filter="url(#ring-shadow)">
+            <path d="M36 116C31 73 79 38 145 34c66-4 122 24 126 68 4 41-42 70-108 74-65 4-123-18-127-60Zm35-3c2 24 34 39 88 36 51-3 82-21 80-44-2-24-38-39-88-36-51 3-82 21-80 44Z" fill="url(#gold-sun)" fill-rule="evenodd" stroke="#fff0b5" stroke-opacity=".7" stroke-width="1.2"/>
+            <path d="M41 101c16-34 61-53 108-54m-104 74c10 27 47 43 90 45m125-62c-12-29-47-46-88-48m91 68c-10 14-29 24-51 30" fill="none" stroke="#fff6ce" stroke-linecap="round" stroke-opacity=".65" stroke-width="2"/>
+            <path d="M75 85c17-17 42-28 68-30m14 0c26 2 51 13 68 30M70 127c17 15 39 24 66 27m29 0c27-3 50-12 67-27" fill="none" stroke="#89501e" stroke-linecap="round" stroke-opacity=".8" stroke-width="3"/>
+            <g fill="none" stroke="#f5d477" stroke-linecap="round" stroke-width="2.4">
+              <path d="m82 82-7-10m19 4-3-13m17 10 2-13m99 22 7-10m-19 4 3-13m-17 10-2-13"/>
+              <path d="m94 127-9 7m27-2-6 10m91-15 9 7m-27-2 6 10"/>
+            </g>
+            <path d="M150 20v17m-13-13 5 17m21-17-5 17m-28-4-9-11m50 11 9-11" fill="none" stroke="#ffedac" stroke-linecap="round" stroke-width="2"/>
+            <path d="M150 25 174 46 165 77 135 77 126 46Z" fill="url(#stone-amber)" stroke="#fff4c3" stroke-width="2"/>
+            <path d="m150 25 1 43-16 9-9-31Zm24 21-23 22 14 9Zm-48 0 25 22-14 9Z" fill="#fff6ca" fill-opacity=".38" stroke="#ffebae" stroke-opacity=".78" stroke-width="1.2"/>
+            <path d="M126 45h48M135 77l15-9 15 9M138 35l12-10 12 10" fill="none" stroke="#fff5c8" stroke-opacity=".8" stroke-width="1"/>
+            <path d="m128 43-7-3 2 12 7 2m42-11 7-3-2 12-7 2" fill="url(#gold-sun)" stroke="#fff1be" stroke-width="2"/>
+            <circle cx="142" cy="39" r="3" fill="#fff9de"/><circle cx="160" cy="39" r="3" fill="#fff9de"/>
+            <path d="M68 105h7m150 0h7" stroke="#fff0b5" stroke-width="2"/>
+          </g>
+        </symbol>
+
+        <symbol id="ring-autumn" viewBox="0 0 300 200">
+          <g filter="url(#ring-shadow)">
+            <path d="M36 116C31 73 79 38 145 34c66-4 122 24 126 68 4 41-42 70-108 74-65 4-123-18-127-60Zm35-3c2 24 34 39 88 36 51-3 82-21 80-44-2-24-38-39-88-36-51 3-82 21-80 44Z" fill="url(#gold-antique)" fill-rule="evenodd" stroke="#f0d4a0" stroke-opacity=".68" stroke-width="1.2"/>
+            <path d="M41 101c16-34 61-53 108-54m-104 74c10 27 47 43 90 45m125-62c-12-29-47-46-88-48m91 68c-10 14-29 24-51 30" fill="none" stroke="#f5ddae" stroke-linecap="round" stroke-opacity=".52" stroke-width="2"/>
+            <path d="M67 106c19-20 39-30 65-32m38-1c25 3 48 13 66 31" fill="none" stroke="#72452d" stroke-width="3"/>
+            <g fill="#b94e38" stroke="#f2bc77" stroke-width="1.7">
+              <path d="M72 91c-9-10-8-18-6-25 7 2 13 5 16 13l8-8c4 11 1 20-7 26l-7-3 2 12-5-1-2-12-9 8-3-4Z"/>
+              <path d="M226 91c9-10 8-18 6-25-7 2-13 5-16 13l-8-8c-4 11-1 20 7 26l7-3-2 12 5-1 2-12 9 8 3-4Z"/>
+            </g>
+            <path d="m73 80 8 19m143-19-8 19" stroke="#f4d59a" stroke-width="1.2"/>
+            <path d="M150 25 174 46 165 77 135 77 126 46Z" fill="url(#stone-garnet)" stroke="#f8dcb8" stroke-width="2"/>
+            <path d="m150 25 1 43-16 9-9-31Zm24 21-23 22 14 9Zm-48 0 25 22-14 9Z" fill="#ffe1c9" fill-opacity=".32" stroke="#f7cab2" stroke-opacity=".76" stroke-width="1.2"/>
+            <path d="M126 45h48M135 77l15-9 15 9M138 35l12-10 12 10" fill="none" stroke="#ffe6c3" stroke-opacity=".74" stroke-width="1"/>
+            <path d="m128 43-7-3 2 12 7 2m42-11 7-3-2 12-7 2" fill="url(#gold-antique)" stroke="#f5d4a0" stroke-width="2"/>
+            <circle cx="142" cy="39" r="3" fill="#fff3da"/><circle cx="160" cy="39" r="3" fill="#fff3da"/>
+            <path d="m104 113 7-4 7 4-7 4Zm77 0 7-4 7 4-7 4Z" fill="#d78649" stroke="#ffe0a4" stroke-width="1"/>
+          </g>
+        </symbol>
+
+        <symbol id="ring-winter" viewBox="0 0 300 200">
+          <g filter="url(#ring-shadow)">
+            <path d="M36 116C31 73 79 38 145 34c66-4 122 24 126 68 4 41-42 70-108 74-65 4-123-18-127-60Zm35-3c2 24 34 39 88 36 51-3 82-21 80-44-2-24-38-39-88-36-51 3-82 21-80 44Z" fill="url(#silver-frost)" fill-rule="evenodd" stroke="#effaff" stroke-opacity=".85" stroke-width="1.2"/>
+            <path d="M41 101c16-34 61-53 108-54m-104 74c10 27 47 43 90 45m125-62c-12-29-47-46-88-48m91 68c-10 14-29 24-51 30" fill="none" stroke="#fff" stroke-linecap="round" stroke-opacity=".85" stroke-width="2"/>
+            <path d="M78 82c17-17 41-27 67-29m12 0c26 2 50 12 67 29M73 127c17 14 39 23 64 26m26 0c25-3 48-12 65-26" fill="none" stroke="#5c7484" stroke-linecap="round" stroke-opacity=".8" stroke-width="2.6"/>
+            <g fill="none" stroke="#d8f8ff" stroke-linecap="round" stroke-width="2">
+              <path d="M79 78V64m-7 4 14 6m-13 5 12-11m122 10V64m-7 4 14 6m-13 5 12-11"/>
+              <path d="M103 132v-13m-7 4 14 6m-13 5 12-11m92 9v-13m-7 4 14 6m-13 5 12-11"/>
+            </g>
+            <path d="M150 25 174 46 165 77 135 77 126 46Z" fill="url(#stone-sapphire)" stroke="#f2ffff" stroke-width="2"/>
+            <path d="m150 25 1 43-16 9-9-31Zm24 21-23 22 14 9Zm-48 0 25 22-14 9Z" fill="#e1fbff" fill-opacity=".43" stroke="#d5faff" stroke-opacity=".85" stroke-width="1.2"/>
+            <path d="M126 45h48M135 77l15-9 15 9M138 35l12-10 12 10" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1"/>
+            <path d="m128 43-7-3 2 12 7 2m42-11 7-3-2 12-7 2" fill="url(#silver-frost)" stroke="#fff" stroke-width="2"/>
+            <circle cx="142" cy="39" r="3" fill="#fff"/><circle cx="160" cy="39" r="3" fill="#fff"/>
+            <path d="M94 101h10m-5-5v10m98-5h10m-5-5v10" stroke="#e8ffff" stroke-width="1.5"/>
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+
     <div class="sky" aria-hidden="true">
       <div class="stars"></div>
       <div class="moon"></div>
-      <svg class="castle" viewBox="0 0 1440 590" preserveAspectRatio="xMidYMax slice">
-        <path class="mountains" d="M0 400 130 322 220 374 370 268 493 374 646 295 793 383 930 255 1093 364 1242 283 1440 390V590H0Z"/>
-        <path class="castle-shape" d="M0 469h170v-95h37v-62h32v62h37v95h47v-157h23v-50h32v50h22v157h69v-113h49v-66h31v66h50v113h60v-167h31v-78h31v78h31v167h79v-119h50v-78h29v78h50v119h62v-157h27v-50h33v50h26v157h80v-102h47v-59h33v59h47v102h130v121H0Z"/>
-        <path class="castle-windows" d="M246 413h10v22h-10zm139-71h10v22h-10zm152 47h10v22h-10zm152-57h10v22h-10zm251 46h10v22h-10zm150-21h10v22h-10z"/>
-        <path class="horizon" d="M0 517q240-30 470 2t470-1 500 4v68H0Z"/>
+      <svg class="realm" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="stone-tower" x1="0" y1="0" x2="1" y2="0">
+            <stop stop-color="#101b25"/><stop offset=".48" stop-color="#263544"/><stop offset=".72" stop-color="#182634"/><stop offset="1" stop-color="#0d1722"/>
+          </linearGradient>
+          <linearGradient id="mountain-shadow" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#223744"/><stop offset="1" stop-color="#0b151d"/>
+          </linearGradient>
+          <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#9eb3bd" stop-opacity="0"/><stop offset=".45" stop-color="#a7bac0" stop-opacity=".26"/><stop offset="1" stop-color="#70888a" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="moonstone" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#fff4d4"/><stop offset=".6" stop-color="#d8d1b2"/><stop offset="1" stop-color="#8f9c9b"/>
+          </linearGradient>
+          <radialGradient id="moon-glow">
+            <stop stop-color="#f5e5bb" stop-opacity=".6"/><stop offset=".55" stop-color="#cfdbd0" stop-opacity=".18"/><stop offset="1" stop-color="#b8d2d3" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="1115" cy="197" r="178" fill="url(#moon-glow)"/>
+        <circle cx="1115" cy="197" r="91" fill="url(#moonstone)" opacity=".84"/>
+        <path d="M1081 142c17-15 42-15 53-2 11 13 8 26-4 31-14 6-27-1-29-12-2-9-12-10-20-4m51 69c13-9 27-4 28 7 1 10-12 17-25 14m-71-25c9-12 22-11 26-2 4 8-3 14-13 16" fill="none" stroke="#8a9b97" stroke-opacity=".16" stroke-width="9"/>
+        <path d="m0 590 126-142 77 85 117-184 133 179 112-104 110 131 120-178 132 153 89-92 133 152 94-134 97 114v330H0Z" fill="url(#mountain-shadow)"/>
+        <path d="m0 628 117-99 103 80 137-152 116 147 115-90 128 124 102-131 139 133 99-83 111 123 119-98 153 99v250H0Z" fill="#0d1920" opacity=".8"/>
+        <g class="castle-stone" fill="url(#stone-tower)" stroke="#82929a" stroke-opacity=".22" stroke-width="2">
+          <path d="M376 612h681v239H376z"/>
+          <path d="M466 548h79v304h-79zm414-6h94v310h-94z"/>
+          <path d="M587 487h86v365h-86zm197-40h103v405H784z"/>
+          <path d="M548 613h360v239H548z"/>
+          <path d="M612 424h40v111h-40zm210-33h43v125h-43z"/>
+          <path d="M581 487h99v27h-99zm196-41h118v28H777z"/>
+          <path d="M449 530h112v25H449zm414 0h119v25H863z"/>
+          <path d="M357 600h716v35H357z"/>
+        </g>
+        <g fill="#101b25" stroke="#81909a" stroke-opacity=".25" stroke-width="2">
+          <path d="m458 550 47-92 47 92Zm117-61 55-127 55 127Zm205-40 56-144 58 144Zm197 80 48-91 49 91Zm-519-2h10v33h-10zm30 0h10v33h-10zm-49 57h18v38h-18zm51 0h18v38h-18zm116-75h12v40h-12zm24 0h12v40h-12zm-39 89h20v48h-20zm57 0h20v48h-20zm155-49h14v43h-14zm30 0h14v43h-14zm-27 106h22v55h-22zm62 0h22v55h-22zm136-113h14v39h-14zm31 0h14v39h-14zm-45 82h20v48h-20zm58 0h20v48h-20z"/>
+          <path d="M700 671v-82c0-31 50-31 50 0v82z" fill="#111b20"/>
+          <path d="M618 624h26v37h-26zm111 0h26v37h-26zm111 0h26v37h-26z"/>
+        </g>
+        <g class="castle-lights" fill="#e5c27b">
+          <path d="M488 579h12v21h-12zm40 0h12v21h-12zm83-44h11v22h-11zm39 0h11v22h-11zm165-62h12v23h-12zm43 0h12v23h-12zm110 69h11v22h-11zm45 0h11v22h-11z"/>
+          <path d="M622 631h17v24h-17zm111 0h17v24h-17zm111 0h17v24h-17z"/>
+        </g>
+        <g fill="#0b1515">
+          <path d="m0 796 25-119 23 65 26-101 26 122 30-88 25 138V900H0zm1280 14 29-112 18 65 34-128 24 122 32-75 23 115V900h-160z"/>
+          <path d="m121 857 20-105 17 58 28-94 24 97 25-66 16 110v43H121zm1020 15 24-110 18 69 26-97 24 115v51h-92z"/>
+        </g>
+        <path d="M0 728c189-41 296 38 488 0s346-33 492 3 299 34 460-8v166H0Z" fill="url(#mist)" opacity=".72"/>
+        <path d="M0 795c180-30 316 21 478-3s324-23 482 5 314 20 480-5v108H0Z" fill="url(#mist)" opacity=".8"/>
       </svg>
+      <div class="edge-flora edge-flora-left"></div>
+      <div class="edge-flora edge-flora-right"></div>
       <div class="particles" aria-hidden="true"></div>
+      <div class="ground-mist"></div>
     </div>
 
     <main class="experience">
@@ -30,18 +191,37 @@
       </header>
 
       <section class="gift-scene" aria-labelledby="page-title">
+        <p class="realm-caption"><span>✦</span> uma promessa guardada em Erilea <span>✦</span></p>
         <h1 id="page-title">Um presente para você</h1>
-        <p class="intro">Em algum lugar entre as estrelas e as quatro estações,<br class="desktop-break"> há algo que sempre foi seu.</p>
+        <p class="intro">Sob a lua antiga, quatro estações guardam<br class="desktop-break"> algo que sempre foi seu.</p>
 
         <button class="gift" type="button" aria-label="Abrir a caixa de presente">
           <span class="gift-halo" aria-hidden="true"></span>
           <span class="gift-spark gift-spark-one" aria-hidden="true">✦</span>
           <span class="gift-spark gift-spark-two" aria-hidden="true">✧</span>
           <span class="gift-box" aria-hidden="true">
-            <span class="box-lid"><span class="lid-ribbon"></span></span>
+            <span class="chest-opening">
+              <span class="velvet-well"></span>
+              <span class="velvet-cushion cushion-one"></span>
+              <span class="velvet-cushion cushion-two"></span>
+              <span class="velvet-cushion cushion-three"></span>
+              <span class="velvet-cushion cushion-four"></span>
+            </span>
             <span class="box-body">
+              <span class="chest-engraving engraving-one">❧</span>
+              <span class="chest-engraving engraving-two">❧</span>
+              <span class="chest-medallion">✣</span>
+              <span class="chest-lock"><span></span></span>
               <span class="box-ribbon"></span>
-              <span class="season-seal">✳</span>
+            </span>
+            <span class="box-lid">
+              <span class="lid-top"></span>
+              <span class="lid-front">
+                <span class="lid-corner lid-corner-left">❧</span>
+                <span class="lid-rune">✥</span>
+                <span class="lid-corner lid-corner-right">❧</span>
+                <span class="lid-gem"></span>
+              </span>
             </span>
             <span class="box-glow"></span>
           </span>
@@ -49,29 +229,36 @@
         <p class="invitation">Uma pequena eternidade espera por você...</p>
 
         <section class="reveal" aria-live="polite" aria-hidden="true">
-          <div class="rings" aria-label="Quatro alianças mágicas, uma para cada estação">
-            <article class="ring-card spring">
-              <div class="ring-art" aria-hidden="true"><span class="ring-band"></span><span class="ring-gem">✿</span><span class="ring-sparkle">✧</span></div>
-              <h2>Primavera</h2><p>onde tudo floresce</p>
-            </article>
-            <article class="ring-card summer">
-              <div class="ring-art" aria-hidden="true"><span class="ring-band"></span><span class="ring-gem">☼</span><span class="ring-sparkle">✧</span></div>
-              <h2>Verão</h2><p>quente como teu abraço</p>
-            </article>
-            <article class="ring-card autumn">
-              <div class="ring-art" aria-hidden="true"><span class="ring-band"></span><span class="ring-gem">❧</span><span class="ring-sparkle">✧</span></div>
-              <h2>Outono</h2><p>feito de folhas e memórias</p>
-            </article>
-            <article class="ring-card winter">
-              <div class="ring-art" aria-hidden="true"><span class="ring-band"></span><span class="ring-gem">❄</span><span class="ring-sparkle">✧</span></div>
-              <h2>Inverno</h2><p>e a paz de estar contigo</p>
-            </article>
-          </div>
+          <div class="reveal-inner">
+            <p class="collection-heading"><span></span> As joias das quatro estações <span></span></p>
+            <div class="rings" aria-label="Quatro alianças mágicas, uma para cada estação">
+              <button class="ring-card spring" type="button" data-season="spring" aria-label="Conhecer a Aliança do Renascimento, Primavera">
+                <span class="ring-art" aria-hidden="true"><svg viewBox="0 0 300 200"><use href="#ring-spring"/></svg><span class="ring-aura"></span></span>
+                <span class="ring-card-title">Primavera</span><span class="ring-card-name">Aliança do Renascimento</span><span class="ring-hint">tocar para descobrir</span>
+              </button>
+              <button class="ring-card summer" type="button" data-season="summer" aria-label="Conhecer a Aliança da Eternidade, Verão">
+                <span class="ring-art" aria-hidden="true"><svg viewBox="0 0 300 200"><use href="#ring-summer"/></svg><span class="ring-aura"></span></span>
+                <span class="ring-card-title">Verão</span><span class="ring-card-name">Aliança da Eternidade</span><span class="ring-hint">tocar para descobrir</span>
+              </button>
+              <button class="ring-card autumn" type="button" data-season="autumn" aria-label="Conhecer a Aliança das Memórias, Outono">
+                <span class="ring-art" aria-hidden="true"><svg viewBox="0 0 300 200"><use href="#ring-autumn"/></svg><span class="ring-aura"></span></span>
+                <span class="ring-card-title">Outono</span><span class="ring-card-name">Aliança das Memórias</span><span class="ring-hint">tocar para descobrir</span>
+              </button>
+              <button class="ring-card winter" type="button" data-season="winter" aria-label="Conhecer a Aliança da Eternidade, Inverno">
+                <span class="ring-art" aria-hidden="true"><svg viewBox="0 0 300 200"><use href="#ring-winter"/></svg><span class="ring-aura"></span></span>
+                <span class="ring-card-title">Inverno</span><span class="ring-card-name">Aliança da Eternidade</span><span class="ring-hint">tocar para descobrir</span>
+              </button>
+            </div>
 
-          <div class="letter">
-            <span class="letter-ornament" aria-hidden="true">❧</span>
-            <p class="love-message"></p>
-            <span class="letter-ornament letter-ornament-bottom" aria-hidden="true">❧</span>
+            <div class="letter">
+              <span class="letter-corner corner-top-left" aria-hidden="true">❧</span>
+              <span class="letter-corner corner-top-right" aria-hidden="true">❧</span>
+              <span class="letter-heading">A você, em todas as minhas estações</span>
+              <p class="love-message"></p>
+              <span class="wax-seal" aria-hidden="true">L</span>
+              <span class="letter-corner corner-bottom-left" aria-hidden="true">❧</span>
+              <span class="letter-corner corner-bottom-right" aria-hidden="true">❧</span>
+            </div>
           </div>
         </section>
 
@@ -83,12 +270,29 @@
       </footer>
     </main>
 
+    <dialog class="ring-dialog" aria-labelledby="detail-title">
+      <div class="detail-frame">
+        <button class="detail-close" type="button" aria-label="Voltar às quatro alianças">×</button>
+        <p class="detail-kicker">uma joia da coleção real</p>
+        <div class="detail-art" aria-hidden="true"><svg viewBox="0 0 300 200"><use class="detail-ring-use" href="#ring-spring"/></svg></div>
+        <p class="detail-season"></p>
+        <h2 id="detail-title" class="detail-title"></h2>
+        <p class="detail-poem"></p>
+        <p class="detail-craft"></p>
+        <button class="detail-back" type="button">Voltar às quatro alianças</button>
+      </div>
+    </dialog>
+
     <div class="audio-control">
       <audio id="background-music" src="static/audio/perfect.mp3" preload="none" loop></audio>
       <button class="music-toggle" type="button" aria-label="Ativar música" aria-pressed="false">
         <span class="music-icon" aria-hidden="true">♫</span>
         <span class="music-label">Música</span>
       </button>
+      <label class="volume-control">
+        <span aria-hidden="true">◖</span>
+        <input class="volume-slider" type="range" min="0" max="1" step="0.01" value="0.38" aria-label="Volume da música">
+      </label>
       <button class="music-mute" type="button" aria-label="Silenciar música" aria-pressed="false">◖</button>
       <p class="audio-status" aria-live="polite"></p>
     </div>

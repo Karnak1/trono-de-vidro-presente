@@ -5,17 +5,49 @@ const replay = document.querySelector(".replay");
 const audio = document.querySelector("#background-music");
 const musicToggle = document.querySelector(".music-toggle");
 const muteToggle = document.querySelector(".music-mute");
+const volumeSlider = document.querySelector(".volume-slider");
 const audioStatus = document.querySelector(".audio-status");
+const ringDialog = document.querySelector(".ring-dialog");
 const declaration = "Eu te amo mais que ontem e menos que amanhã, e sempre te amarei de estação em estação até o fim da minha vida.\n\nFeliz aniversário, única pragmática que manda em mim.";
+
+const seasons = {
+  spring: {
+    name: "Aliança do Renascimento",
+    label: "Primavera",
+    poem: "Mesmo depois do mais longo inverno, meu coração sempre encontra o caminho de volta a você.",
+    craft: "Ouro rosé trabalhado em ramos e pequenas flores. No centro, uma turmalina rosa talhada em pétalas recebe a primeira luz da manhã."
+  },
+  summer: {
+    name: "Aliança da Eternidade",
+    label: "Verão",
+    poem: "Que o nosso amor brilhe, cálido e indomável, por todos os dias que ainda virão.",
+    craft: "Ouro amarelo polido guarda raios de sol gravados à mão. Um citrino cor de âmbar arde no centro como o último pôr do sol do verão."
+  },
+  autumn: {
+    name: "Aliança das Memórias",
+    label: "Outono",
+    poem: "Cada instante contigo é uma folha dourada que o tempo não pode levar.",
+    craft: "Ouro champanhe envelhecido envolve folhas de cobre esculpidas. Uma granada profunda reúne todas as cores das histórias que vivemos."
+  },
+  winter: {
+    name: "Aliança da Eternidade",
+    label: "Inverno",
+    poem: "Mesmo sob o céu mais frio, é nos teus braços que encontro meu lugar mais quente.",
+    craft: "Prata branca entalhada em flocos de neve e estrelas. Uma safira azul, clara como gelo sob a lua, guarda o silêncio das noites eternas."
+  }
+};
+
 let typingTimer;
 let hasOpened = false;
 let giftIsOpen = false;
+let lastFocusedRing = null;
+
+audio.volume = Number(volumeSlider.value);
 
 function typeDeclaration() {
   window.clearInterval(typingTimer);
   message.textContent = "";
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reducedMotion) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     message.textContent = declaration;
     return;
   }
@@ -25,7 +57,7 @@ function typeDeclaration() {
     message.textContent += declaration[position];
     position += 1;
     if (position >= declaration.length) window.clearInterval(typingTimer);
-  }, 39);
+  }, 38);
 }
 
 function syncMusicButton() {
@@ -33,17 +65,19 @@ function syncMusicButton() {
   musicToggle.setAttribute("aria-pressed", String(playing));
   musicToggle.setAttribute("aria-label", playing ? "Pausar música" : "Reproduzir música");
   musicToggle.querySelector(".music-label").textContent = playing ? "Pausar" : "Música";
+  muteToggle.setAttribute("aria-pressed", String(audio.muted));
+  muteToggle.setAttribute("aria-label", audio.muted ? "Ativar som da música" : "Silenciar música");
+  volumeSlider.value = audio.volume.toFixed(2);
 }
 
 function startMusic() {
-  audio.volume = 0.38;
   const playback = audio.play();
   if (playback) {
     playback.then(() => {
       audioStatus.textContent = "";
       syncMusicButton();
     }).catch(() => {
-      audioStatus.textContent = "Adicione static/audio/perfect.mp3 para ouvir a música.";
+      audioStatus.textContent = "Não foi possível iniciar a música. Use o controle para tentar novamente.";
       syncMusicButton();
     });
   }
@@ -56,20 +90,55 @@ function openGift() {
   gift.setAttribute("aria-label", "Caixa de presente aberta");
   reveal.setAttribute("aria-hidden", "false");
   replay.hidden = true;
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealDelay = reducedMotion ? 0 : 1850;
   window.setTimeout(() => {
     reveal.classList.add("is-visible");
     typeDeclaration();
-  }, 460);
+  }, revealDelay);
   window.setTimeout(() => {
     replay.hidden = false;
-  }, 1100);
+  }, revealDelay + (reducedMotion ? 50 : 2100));
+
   if (!hasOpened) {
     hasOpened = true;
     startMusic();
   }
 }
 
+function showRingDetails(card) {
+  const season = seasons[card.dataset.season];
+  if (!season) return;
+
+  lastFocusedRing = card;
+  ringDialog.querySelector(".detail-season").textContent = season.label;
+  ringDialog.querySelector(".detail-title").textContent = season.name;
+  ringDialog.querySelector(".detail-poem").textContent = season.poem;
+  ringDialog.querySelector(".detail-craft").textContent = season.craft;
+  ringDialog.querySelector(".detail-ring-use").setAttribute("href", `#ring-${card.dataset.season}`);
+
+  if (typeof ringDialog.showModal === "function") ringDialog.showModal();
+  else ringDialog.setAttribute("open", "");
+}
+
+function closeRingDetails() {
+  if (typeof ringDialog.close === "function") ringDialog.close();
+  else ringDialog.removeAttribute("open");
+  if (lastFocusedRing) lastFocusedRing.focus();
+}
+
 gift.addEventListener("click", openGift);
+
+document.querySelectorAll(".ring-card").forEach((card) => {
+  card.addEventListener("click", () => showRingDetails(card));
+});
+
+document.querySelector(".detail-close").addEventListener("click", closeRingDetails);
+document.querySelector(".detail-back").addEventListener("click", closeRingDetails);
+ringDialog.addEventListener("click", (event) => {
+  if (event.target === ringDialog) closeRingDetails();
+});
 
 replay.addEventListener("click", () => {
   window.clearInterval(typingTimer);
@@ -89,14 +158,20 @@ musicToggle.addEventListener("click", () => {
 
 muteToggle.addEventListener("click", () => {
   audio.muted = !audio.muted;
-  muteToggle.setAttribute("aria-pressed", String(audio.muted));
-  muteToggle.setAttribute("aria-label", audio.muted ? "Ativar som da música" : "Silenciar música");
+  syncMusicButton();
+});
+
+volumeSlider.addEventListener("input", () => {
+  audio.volume = Number(volumeSlider.value);
+  if (audio.volume > 0) audio.muted = false;
+  syncMusicButton();
 });
 
 audio.addEventListener("play", syncMusicButton);
 audio.addEventListener("pause", syncMusicButton);
+audio.addEventListener("volumechange", syncMusicButton);
 audio.addEventListener("error", () => {
-  audioStatus.textContent = "Adicione static/audio/perfect.mp3 para ouvir a música.";
+  audioStatus.textContent = "Não foi possível carregar static/audio/perfect.mp3.";
   syncMusicButton();
 });
 
@@ -105,8 +180,8 @@ for (let index = 0; index < 24; index += 1) {
   const particle = document.createElement("span");
   particle.className = "particle";
   particle.style.left = `${Math.random() * 100}%`;
-  particle.style.setProperty("--duration", `${12 + Math.random() * 16}s`);
-  particle.style.setProperty("--delay", `${-Math.random() * 24}s`);
+  particle.style.setProperty("--duration", `${13 + Math.random() * 17}s`);
+  particle.style.setProperty("--delay", `${-Math.random() * 26}s`);
   particle.style.setProperty("--drift", `${Math.round(Math.random() * 100 - 50)}px`);
   particles.append(particle);
 }
