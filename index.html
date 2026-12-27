@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11130f">
+    <meta name="description" content="Um presente de aniversário mágico, de estação em estação.">
+    <title>De estação em estação — um presente para você</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true">
+      <div class="stars"></div>
+      <div class="moon"></div>
+      <svg class="castle" viewBox="0 0 1440 590" preserveAspectRatio="xMidYMax slice">
+        <path class="mountains" d="M0 400 130 322 220 374 370 268 493 374 646 295 793 383 930 255 1093 364 1242 283 1440 390V590H0Z"/>
+        <path class="castle-shape" d="M0 469h170v-95h37v-62h32v62h37v95h47v-157h23v-50h32v50h22v157h69v-113h49v-66h31v66h50v113h60v-167h31v-78h31v78h31v167h79v-119h50v-78h29v78h50v119h62v-157h27v-50h33v50h26v157h80v-102h47v-59h33v59h47v102h130v121H0Z"/>
+        <path class="castle-windows" d="M246 413h10v22h-10zm139-71h10v22h-10zm152 47h10v22h-10zm152-57h10v22h-10zm251 46h10v22h-10zm150-21h10v22h-10z"/>
+        <path class="horizon" d="M0 517q240-30 470 2t470-1 500 4v68H0Z"/>
+      </svg>
+      <div class="particles" aria-hidden="true"></div>
+    </div>
+
+    <main class="experience">
+      <header class="masthead">
+        <span class="rule"></span>
+        <p>uma pequena celebração da nossa eternidade</p>
+        <span class="rule"></span>
+      </header>
+
+      <section class="gift-scene" aria-labelledby="page-title">
+        <h1 id="page-title">Um presente para você</h1>
+        <p class="intro">Em algum lugar entre as estrelas e as quatro estações,<br class="desktop-break"> há algo que sempre foi seu.</p>
+
+        <button class="gift" type="button" aria-label="Abrir a caixa de presente">
+          <span class="gift-halo" aria-hidden="true"></span>
+          <span class="gift-spark gift-spark-one" aria-hidden="true">✦</span>
+          <span class="gift-spark gift-spark-two" aria-hidden="true">✧</span>
+          <span class="gift-box" aria-hidden="true">
+            <span class="box-lid"><span class="lid-ribbon"></span></span>
+            <span class="box-body">
+              <span class="box-ribbon"></span>
+              <span class="season-seal">✳</span>
+            </span>
+            <span class="box-glow"></span>
+          </span>
+        </button>
+        <p class="invitation">Uma pequena eternidade espera por você...</p>
+
+        <section class="reveal" aria-live="polite" aria-hidden="true">
+          <div class="rings" aria-label="Quatro alianças mágicas, uma para cada estação">
+            <article class="ring-card spring">
+              <div class="ring-art" aria-hidden="true"><span class="ring-band"></span><span class="ring-gem">✿</span><span class="ring-sparkle">✧</span></div>
+              <h2>Primavera</h2><p>onde tudo floresce</p>
+            </article>
+            <article class="ring-card summer">
+              <div class="ring-art" aria-hidden="true"><span class="ring-band"></span><span class="ring-gem">☼</span><span class="ring-sparkle">✧</span></div>
+              <h2>Verão</h2><p>quente como teu abraço</p>
+            </article>
+            <article class="ring-card autumn">
+              <div class="ring-art" aria-hidden="true"><span class="ring-band"></span><span class="ring-gem">❧</span><span class="ring-sparkle">✧</span></div>
+              <h2>Outono</h2><p>feito de folhas e memórias</p>
+            </article>
+            <article class="ring-card winter">
+              <div class="ring-art" aria-hidden="true"><span class="ring-band"></span><span class="ring-gem">❄</span><span class="ring-sparkle">✧</span></div>
+              <h2>Inverno</h2><p>e a paz de estar contigo</p>
+            </article>
+          </div>
+
+          <div class="letter">
+            <span class="letter-ornament" aria-hidden="true">❧</span>
+            <p class="love-message"></p>
+            <span class="letter-ornament letter-ornament-bottom" aria-hidden="true">❧</span>
+          </div>
+        </section>
+
+        <button class="replay" type="button" hidden>↻ <span>Repetir a abertura</span></button>
+      </section>
+
+      <footer class="footer">
+        <span>✦</span><p>por todas as estações, por todos os amanhãs</p><span>✦</span>
+      </footer>
+    </main>
+
+    <div class="audio-control">
+      <audio id="background-music" src="static/audio/perfect.mp3" preload="none" loop></audio>
+      <button class="music-toggle" type="button" aria-label="Ativar música" aria-pressed="false">
+        <span class="music-icon" aria-hidden="true">♫</span>
+        <span class="music-label">Música</span>
+      </button>
+      <button class="music-mute" type="button" aria-label="Silenciar música" aria-pressed="false">◖</button>
+      <p class="audio-status" aria-live="polite"></p>
+    </div>
+  </body>
+</html>
